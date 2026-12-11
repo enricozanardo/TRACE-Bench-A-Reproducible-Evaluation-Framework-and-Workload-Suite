@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-19T13:00:40.599515+00:00",
+  "protocol": {
+    "mode": "case_law",
+    "limit": 50,
+    "models_requested": [
+      "bm25",
+      "limen-reranker"
+    ],
+    "n_cases": 50,
+    "corpus_size": 2159,
+    "labels_path": "../../datasets/task1_test_labels_2025.json",
+    "corpus_dir": "../../datasets/task1_test_files_2025",
+    "note": "W4 retrieval-mismatch negative control; limen-reranker uses LLM extraction (not Path-E engine-only).",
+    "limen_model": "ollama/qwen2.5:1.5b"
+  },
+  "n_cases": 50,
+  "results": [
+    {
+      "model": "LIMEN-AI-Reranker",
+      "version": "0.3.4",
+      "precision": 0.19333333333333333,
+      "recall": 0.16366666666666668,
+      "f1": 0.15868542568542568,
+      "explainability": 1.0,
+      "sample_explanations": [
+        "Top result: 078507.txt (logic_score: 0.000, No query facts extracted)",
+        "Top result: 023478.txt (logic_score: 0.000, 0/1 rules satisfied)",
+        "Top result: 067520.txt (logic_score: 0.000, 0/1 rules satisfied)",
+        "Top result: 093289.txt (logic_score: 0.000, 0/1 rules satisfied)",
+        "Top result: 090583.txt (logic_score: 0.000, No query facts extracted)"
+      ]
+    },
+    {
+      "model": "BM25",
+      "version": "okapi",
+      "precision": 0.12,
+      "recall": 0.31916666666666665,
+      "f1": 0.16314772946351894,
+      "explainability": 0.0
+    }
+  ]
+}

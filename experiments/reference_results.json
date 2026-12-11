@@ -1,0 +1,164 @@
+{
+  "kb": {
+    "n_atoms": 6,
+    "n_clauses": 10,
+    "structure_seed": 20260426,
+    "W": 4.723977464350663,
+    "log_Z_bound": [
+      -4.723977464350663,
+      4.723977464350663
+    ],
+    "clauses": [
+      {
+        "head": 5,
+        "body": [
+          3
+        ],
+        "weight": 0.383096381086988
+      },
+      {
+        "head": 5,
+        "body": [
+          0
+        ],
+        "weight": 0.6512514758592454
+      },
+      {
+        "head": 0,
+        "body": [],
+        "weight": 0.3937493470258046
+      },
+      {
+        "head": 4,
+        "body": [
+          2,
+          1
+        ],
+        "weight": 0.3514983756442779
+      },
+      {
+        "head": 3,
+        "body": [],
+        "weight": 0.6571615571947107
+      },
+      {
+        "head": 2,
+        "body": [],
+        "weight": 0.6630005855585406
+      },
+      {
+        "head": 5,
+        "body": [
+          1,
+          4
+        ],
+        "weight": 0.5900375021378399
+      },
+      {
+        "head": 2,
+        "body": [],
+        "weight": 0.29522651543259937
+      },
+      {
+        "head": 2,
+        "body": [
+          4,
+          1,
+          5
+        ],
+        "weight": 0.3384287689433563
+      },
+      {
+        "head": 2,
+        "body": [
+          0
+        ],
+        "weight": 0.400526955467301
+      }
+    ]
+  },
+  "continuous_lukasiewicz_is": {
+    "n_samples": 200000,
+    "seeds": [
+      20260426,
+      42,
+      43,
+      44
+    ],
+    "per_seed": [
+      {
+        "seed": 20260426,
+        "log_Z": 3.5216976555920745,
+        "se": 0.0024151315964438987,
+        "ess": 171442.46429879116,
+        "bound_hit": true
+      },
+      {
+        "seed": 42,
+        "log_Z": 3.5205008805559856,
+        "se": 0.0024146583429206668,
+        "ess": 171509.67355965788,
+        "bound_hit": true
+      },
+      {
+        "seed": 43,
+        "log_Z": 3.5218729195427443,
+        "se": 0.002414935377893597,
+        "ess": 171470.32554823143,
+        "bound_hit": true
+      },
+      {
+        "seed": 44,
+        "log_Z": 3.52168827041603,
+        "se": 0.0024155150494297437,
+        "ess": 171388.03706028924,
+        "bound_hit": true
+      }
+    ],
+    "log_Z_mean": 3.5214399315267086,
+    "log_Z_std": 0.0006317671631923762
+  },
+  "classical_boolean_mln": {
+    "log_Z_exact": 7.6511316170856984,
+    "gibbs_steps": 20000,
+    "burnin": 5000,
+    "per_seed": [
+      {
+        "seed": 20260426,
+        "mean_energy": 3.7638120653835387,
+        "ess_energy": 2168.177646151928,
+        "ess_energy_geyer": 1972.4635769906672,
+        "n_post_burnin": 15000
+      },
+      {
+        "seed": 42,
+        "mean_energy": 3.746747518574974,
+        "ess_energy": 2020.4082707094399,
+        "ess_energy_geyer": 1792.421652353212,
+        "n_post_burnin": 15000
+      },
+      {
+        "seed": 43,
+        "mean_energy": 3.7593390304944823,
+        "ess_energy": 2199.2909308175826,
+        "ess_energy_geyer": 2078.26194677783,
+        "n_post_burnin": 15000
+      },
+      {
+        "seed": 44,
+        "mean_energy": 3.7533869652589935,
+        "ess_energy": 2099.531015023463,
+        "ess_energy_geyer": 1645.7577990615591,
+        "n_post_burnin": 15000
+      }
+    ],
+    "ess_energy_mean": 2121.8519656756034,
+    "ess_energy_std": 79.43951594401557,
+    "ess_definition": "ESS_AR1 = N(1-rho_1)/(1+rho_1) on the post-burn-in energy trace",
+    "ess_energy_geyer_mean": 1872.226243795817,
+    "ess_energy_geyer_std": 191.62025218730787,
+    "ess_geyer_definition": "Geyer initial positive sequence on the same trace",
+    "sampler": "single-site bit-flip Metropolis targeting exp(E) on {0,1}^n"
+  },
+  "note": "Continuous log Z is an IS estimate on [0,1]^n (consistent with O(1/N) Jensen bias on log). Boolean log Z is exact via 2^n enumeration. Domains differ (cube vs hypercube vertices); the comparison exercises TRACE-Bench Axis A slots, not identity of Z."
+}

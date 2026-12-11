@@ -1,0 +1,56 @@
+{
+  "summary": "W4 fair @k failure analysis (COLIEE Task 1 case law, n=50, corpus 2159)",
+  "runs_analysed": [
+    "w4_retrieval_mismatch_n50.json",
+    "w4_fair_k10_n50_qwen.json",
+    "w4_fair_k10_n50_llama.json"
+  ],
+  "legacy_unfair_run": {
+    "file": "w4_retrieval_mismatch_n50.json",
+    "protocol_issue": "BM25 returned 10 IDs; re-ranker pooled 5 and returned 3",
+    "limen": {"precision": 0.193, "recall": 0.164, "f1": 0.159},
+    "bm25": {"precision": 0.12, "recall": 0.319, "f1": 0.163},
+    "note": "LIMEN higher precision but lower recall due to asymmetric @k; F1 slightly below BM25"
+  },
+  "fair_k10_qwen": {
+    "file": "w4_fair_k10_n50_qwen.json",
+    "protocol": {"eval_k": 10, "rerank_pool_k": 10, "limen_model": "ollama/qwen2.5:1.5b"},
+    "limen": {"precision": 0.12, "recall": 0.319, "f1": 0.163},
+    "bm25": {"precision": 0.12, "recall": 0.319, "f1": 0.163},
+    "per_case_failures": {
+      "extraction_empty": 19,
+      "gold_not_in_pool": 13,
+      "hit": 18
+    },
+    "wrong_rerank": 0
+  },
+  "fair_k10_llama": {
+    "file": "w4_fair_k10_n50_llama.json",
+    "protocol": {"eval_k": 10, "rerank_pool_k": 10, "limen_model": "ollama/llama3.1:8b"},
+    "limen": {"precision": 0.12, "recall": 0.319, "f1": 0.163},
+    "bm25": {"precision": 0.12, "recall": 0.319, "f1": 0.163},
+    "per_case_failures": {"extraction_empty": 50},
+    "note": "All query extractions failed with Ollama HTTP 500; run equals BM25 by fallback, not a valid llama quality comparison"
+  },
+  "key_findings": [
+    "Macro F1 uses set overlap on retrieved IDs; when rerank_pool_k equals eval_k and merge fills from the same BM25@k list, the retrieved set is identical to BM25@k regardless of rerank order.",
+    "Fair @10 qwen ties BM25 exactly on P/R/F1 (0.163); the prior LIMEN F1 deficit was largely a protocol artefact (@3 vs @10).",
+    "Zero wrong_rerank cases among qwen queries where gold was in pool: reranking did not remove gold from the returned set, but also could not add gold from outside the pool.",
+    "13/50 queries have no gold in BM25@10; recall ceiling requires rerank_pool_k > eval_k or a better first-stage retriever.",
+    "19/50 qwen queries had empty query-fact extraction; logic rerank could not operate on those cases.",
+    "To beat BM25 on set-F1, rerank_pool_k must exceed eval_k so re-ranking can promote documents from BM25 ranks 11-20 into the returned @10 set."
+  ],
+  "recommended_next_experiments": [
+    {"rerank_pool_k": 20, "eval_k": 10, "rationale": "Allow swapping docs into returned @10 set"},
+    {"metric": "precision_at_1", "rationale": "Rank-sensitive metric may show reranker precision gains even when set-F1 ties"},
+    {"fix": "Ollama stability / timeout for llama3.1:8b before retrying llama extraction comparison"}
+  ],
+  "fair_k10_pool20_qwen": {
+    "file": "w4_fair_k10_pool20_n50_qwen.json",
+    "protocol": {"eval_k": 10, "rerank_pool_k": 20, "limen_model": "ollama/qwen2.5:1.5b"},
+    "limen": {"precision": 0.118, "recall": 0.3125, "f1": 0.160},
+    "bm25": {"precision": 0.12, "recall": 0.319, "f1": 0.163},
+    "note": "Wider pool allows set change but F1 still below BM25@10 on this slice; reranking promoted lower-BM25 candidates into @10 without net gold gain"
+  },
+  "decision": "Hybrid score or rank-sensitive metrics (P@1) are the next engineering levers; set-F1 at fair @10 ties BM25 when pool equals eval_k."
+}

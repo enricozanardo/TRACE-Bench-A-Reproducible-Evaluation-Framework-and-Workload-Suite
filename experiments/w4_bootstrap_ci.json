@@ -1,0 +1,54 @@
+{
+ "protocol": {
+  "eval_k": 10,
+  "rerank_pool_k": 20,
+  "n_queries": 50,
+  "bootstrap_resamples": 10000,
+  "seed": 20261211,
+  "bm25_per_case_source": "w4_fair_k10_n50_qwen.json (pool_k = eval_k: set equals BM25@10)"
+ },
+ "bm25_f1": {
+  "mean": 0.16314772946351894,
+  "ci95": [
+   0.11628371737911213,
+   0.21047385355872197
+  ],
+  "n": 50
+ },
+ "reranker_f1": {
+  "mean": 0.16007080638659588,
+  "ci95": [
+   0.11340917087298669,
+   0.2065852520286731
+  ],
+  "n": 50
+ },
+ "paired_difference_f1": {
+  "mean": -0.0030769230769230765,
+  "ci95": [
+   -0.00923076923076923,
+   0.0
+  ],
+  "n": 50
+ },
+ "queries_changed": 1,
+ "queries_better": 0,
+ "queries_worse": 1,
+ "extraction_empty_count": 19,
+ "nonempty_extraction": {
+  "paired_difference_f1": {
+   "mean": -0.0049627791563275426,
+   "ci95": [
+    -0.014888337468982627,
+    0.0
+   ],
+   "n": 31
+  }
+ },
+ "failure_counts": {
+  "extraction_empty": 19,
+  "gold_not_in_pool": 8,
+  "hit": 20,
+  "wrong_rerank": 3
+ }
+}

@@ -1,0 +1,549 @@
+{
+  "timestamp": "2026-08-19T13:34:16.620306+00:00",
+  "protocol": {
+    "mode": "case_law",
+    "limit": 50,
+    "models_requested": [
+      "bm25",
+      "limen-reranker"
+    ],
+    "n_cases": 50,
+    "corpus_size": 2159,
+    "labels_path": "../../datasets/task1_test_labels_2025.json",
+    "corpus_dir": "../../datasets/task1_test_files_2025",
+    "eval_k": 10,
+    "rerank_pool_k": 10,
+    "bm25_top_k": 10,
+    "metric": "macro per-query P/R/F1 (set overlap)",
+    "note": "W4 retrieval-mismatch negative control; limen-reranker uses LLM extraction (not Path-E engine-only).",
+    "limen_model": "ollama/llama3.1:8b"
+  },
+  "n_cases": 50,
+  "results": [
+    {
+      "model": "LIMEN-AI-Reranker",
+      "version": "0.3.4",
+      "precision": 0.12,
+      "recall": 0.31916666666666665,
+      "f1": 0.16314772946351894,
+      "explainability": 1.0,
+      "sample_explanations": [
+        "Top result: 078507.txt (logic_score: 0.000, No query facts extracted)",
+        "Top result: 023478.txt (logic_score: 0.000, No query facts extracted)",
+        "Top result: 067520.txt (logic_score: 0.000, No query facts extracted)",
+        "Top result: 093289.txt (logic_score: 0.000, No query facts extracted)",
+        "Top result: 090583.txt (logic_score: 0.000, No query facts extracted)"
+      ]
+    },
+    {
+      "model": "BM25",
+      "version": "okapi",
+      "precision": 0.12,
+      "recall": 0.31916666666666665,
+      "f1": 0.16314772946351894,
+      "explainability": 0.0
+    }
+  ],
+  "per_case": [
+    {
+      "case_id": "078507",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.2,
+      "recall": 0.6666666666666666,
+      "f1": 0.30769230769230765
+    },
+    {
+      "case_id": "023478",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 1.0,
+      "f1": 0.18181818181818182
+    },
+    {
+      "case_id": "067520",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "093289",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.25,
+      "f1": 0.14285714285714288
+    },
+    {
+      "case_id": "090583",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "074367",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.25,
+      "f1": 0.14285714285714288
+    },
+    {
+      "case_id": "080519",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.2,
+      "recall": 0.5,
+      "f1": 0.28571428571428575
+    },
+    {
+      "case_id": "030868",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.16666666666666666,
+      "f1": 0.125
+    },
+    {
+      "case_id": "022841",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 1.0,
+      "f1": 0.18181818181818182
+    },
+    {
+      "case_id": "081553",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "073863",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "089432",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.5,
+      "f1": 0.16666666666666669
+    },
+    {
+      "case_id": "029763",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "099435",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "039602",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.2,
+      "recall": 0.6666666666666666,
+      "f1": 0.30769230769230765
+    },
+    {
+      "case_id": "059932",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "068875",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.2,
+      "f1": 0.13333333333333333
+    },
+    {
+      "case_id": "095952",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.3,
+      "recall": 1.0,
+      "f1": 0.4615384615384615
+    },
+    {
+      "case_id": "046810",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "030657",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "082389",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "011090",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.1111111111111111,
+      "f1": 0.10526315789473685
+    },
+    {
+      "case_id": "076834",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.25,
+      "f1": 0.14285714285714288
+    },
+    {
+      "case_id": "024764",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "092525",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.25,
+      "f1": 0.14285714285714288
+    },
+    {
+      "case_id": "069531",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "f1": 0.5
+    },
+    {
+      "case_id": "013533",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.4,
+      "recall": 0.8,
+      "f1": 0.5333333333333333
+    },
+    {
+      "case_id": "061722",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.5,
+      "f1": 0.16666666666666669
+    },
+    {
+      "case_id": "052599",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.4,
+      "recall": 0.3333333333333333,
+      "f1": 0.3636363636363636
+    },
+    {
+      "case_id": "060307",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.5,
+      "recall": 0.5555555555555556,
+      "f1": 0.5263157894736842
+    },
+    {
+      "case_id": "072198",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "045901",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.5,
+      "f1": 0.16666666666666669
+    },
+    {
+      "case_id": "002643",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "098556",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "020665",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "067129",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "009270",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.2,
+      "recall": 0.5,
+      "f1": 0.28571428571428575
+    },
+    {
+      "case_id": "009284",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.3,
+      "recall": 0.5,
+      "f1": 0.37499999999999994
+    },
+    {
+      "case_id": "079900",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "070930",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.5,
+      "f1": 0.16666666666666669
+    },
+    {
+      "case_id": "003294",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.25,
+      "f1": 0.14285714285714288
+    },
+    {
+      "case_id": "072333",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.3,
+      "recall": 0.375,
+      "f1": 0.33333333333333326
+    },
+    {
+      "case_id": "021271",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.2,
+      "recall": 1.0,
+      "f1": 0.33333333333333337
+    },
+    {
+      "case_id": "061284",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.2,
+      "f1": 0.13333333333333333
+    },
+    {
+      "case_id": "007723",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "083835",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.3333333333333333,
+      "f1": 0.15384615384615383
+    },
+    {
+      "case_id": "017065",
+      "failure": "extraction_empty",
+      "gold_in_pool": false,
+      "extraction_empty": true,
+      "hit": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "case_id": "085602",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.4,
+      "recall": 0.8,
+      "f1": 0.5333333333333333
+    },
+    {
+      "case_id": "029499",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.1,
+      "recall": 0.3333333333333333,
+      "f1": 0.15384615384615383
+    },
+    {
+      "case_id": "024633",
+      "failure": "extraction_empty",
+      "gold_in_pool": true,
+      "extraction_empty": true,
+      "hit": true,
+      "precision": 0.3,
+      "recall": 1.0,
+      "f1": 0.4615384615384615
+    }
+  ]
+}

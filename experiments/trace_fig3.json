@@ -1,0 +1,112 @@
+{
+  "protocol": {
+    "kb": "compliance (bridge/demo_kb.build_compliance_kb)",
+    "atoms": [
+      "hasMFA(AuthService)",
+      "hasMonitoring(AuthService)",
+      "riskMitigated(AuthService)",
+      "breachLikely(AuthService)"
+    ],
+    "proposal": "score-guided Gaussian, clipped to [0,1]",
+    "proposal_centres": [
+      0.95,
+      0.9,
+      1.0,
+      0.4
+    ],
+    "temperature": 0.05,
+    "n_samples": 100,
+    "seed": 12345,
+    "warmup": 3,
+    "repeats": 20,
+    "weights": "exp(E - max E); proposal density not divided out"
+  },
+  "run_level_trace": {
+    "query": "breachLikely(AuthService)",
+    "estimate": 0.3869908140612606,
+    "ess": 98.87729702108834,
+    "rule_mean_satisfaction": {
+      "mfa_monitoring_mitigates": 0.9986690212307604,
+      "mitigation_reduces_breach": 0.6323631640363034
+    },
+    "spread_over_calls": {
+      "n_calls": 23,
+      "mean": 0.39454066697224016,
+      "std": 0.005520896468268204,
+      "min": 0.3862417051479804,
+      "max": 0.40885082035175335
+    },
+    "archived_pynq_ps": {
+      "estimate": 0.3936398956774121,
+      "ess": 98.61382746377035,
+      "source": "ps_timing_pynqz2.json (on-device)"
+    }
+  },
+  "world_level_trace": {
+    "selection": "highest-weight sample of the final draw",
+    "sample_index": 64,
+    "normalised_weight": 0.012872568626788983,
+    "atoms": {
+      "hasMFA(AuthService)": 0.9776844965260009,
+      "hasMonitoring(AuthService)": 0.9551042547235445,
+      "riskMitigated(AuthService)": 0.9154234033873403,
+      "breachLikely(AuthService)": 0.30472396693411025
+    },
+    "R1": {
+      "weight": 3.0,
+      "body_and": 0.9327887512495454,
+      "activation": 0.9826346521377949,
+      "contribution": 2.9479039564133847
+    },
+    "R2": {
+      "weight": 2.0,
+      "not_head": 0.6952760330658898,
+      "activation": 0.7798526296785495,
+      "contribution": 1.559705259357099
+    },
+    "energy": 4.507609215770484,
+    "energy_engine_kernel": 4.507609215770484,
+    "energy_engine_explanations": 4.507609215770484,
+    "engine_rows": [
+      {
+        "rule": "mfa_monitoring_mitigates",
+        "weight": 3.0,
+        "activation": 0.9826346521377949,
+        "contribution": 2.9479039564133847
+      },
+      {
+        "rule": "mitigation_reduces_breach",
+        "weight": 2.0,
+        "activation": 0.7798526296785495,
+        "contribution": 1.559705259357099
+      }
+    ]
+  },
+  "uniform_reference": {
+    "n_samples": 2000000,
+    "per_seed": [
+      {
+        "seed": 20260426,
+        "gibbs_query_expectation": 0.432593870034964,
+        "ess": 1712357.6999663047
+      },
+      {
+        "seed": 42,
+        "gibbs_query_expectation": 0.43268365570178513,
+        "ess": 1712179.0959585113
+      },
+      {
+        "seed": 43,
+        "gibbs_query_expectation": 0.4323649971092893,
+        "ess": 1712227.977355688
+      },
+      {
+        "seed": 44,
+        "gibbs_query_expectation": 0.43263446050230386,
+        "ess": 1712026.6749689134
+      }
+    ],
+    "mean": 0.43256924583708556,
+    "std": 0.00014102773205729063
+  }
+}
